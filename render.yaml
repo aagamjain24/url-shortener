@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: url-shortener-api
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r api/requirements.txt
+    startCommand: cd api && uvicorn src.deploy:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: url-shortener-db
+          property: connectionString
+      - key: RENDER
+        value: "true"
+
+databases:
+  - name: url-shortener-db
+    plan: free
+    region: oregon
+    databaseName: urlshortener
+    ipAllowList: []

@@ -1,0 +1,8 @@
+sqlalchemy[asyncio]==2.0.35
+asyncpg==0.30.0
+redis[hiredis]==5.2.0
+aiokafka==0.12.0
+user-agents==2.2.0
+geoip2==4.8.1
+pydantic==2.9.2
+pydantic-settings==2.5.2
